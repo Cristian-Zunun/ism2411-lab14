@@ -13,3 +13,25 @@ print(df.isnull().sum())
 # Exercise 2
 df.columns = df.columns.str.lower().str.replace(' ', '_')
 print(df.columns.tolist())
+
+# Exercise 3
+print(df.shape)
+
+# Only a small % is missing and we want to keep the rest of the row, so we fill missing quantity_sold with mean
+df['quantity_sold'] = df['quantity_sold'].fillna(df['quantity_sold'].mean())
+
+# We drop rows missing order_id or order_date because we can't track/date an order without them
+df = df.dropna(subset=['order_id', 'order_date'])
+
+print(df.shape)
+print(df.isnull().sum())
+
+# Exercise 4
+df['order_date'] = pd.to_datetime(df['order_date'], errors='coerce')
+print(df['order_date'].isna().sum())
+
+df['unit_price'] = df['unit_price'].str.replace('$', '', regex=False).str.replace(',', '', regex=False).astype(float)
+df['quantity_sold'] = df['quantity_sold'].astype(int)
+df['revenue'] = (df['unit_price'] * df['quantity_sold']).round(2)
+
+print(df.dtypes)
