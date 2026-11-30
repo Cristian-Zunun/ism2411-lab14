@@ -54,3 +54,12 @@ print(df.describe())
 # Drop rows where quantity_sold is 9999 because they are placeholder errors that skew the averages
 df = df[df['quantity_sold'] != 9999]
 print(df.shape)
+
+# Exercise 7
+df.to_csv('data/clean_sales.csv', index=False)
+
+df_check = pd.read_csv('data/clean_sales.csv')
+print(df_check.info())
+
+df_clean = pd.read_csv('data/clean_sales.csv', parse_dates=['order_date'])
+print(df_clean.info())
