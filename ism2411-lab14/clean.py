@@ -35,3 +35,22 @@ df['quantity_sold'] = df['quantity_sold'].astype(int)
 df['revenue'] = (df['unit_price'] * df['quantity_sold']).round(2)
 
 print(df.dtypes)
+
+# Exercise 5
+print(df.duplicated().sum())
+df = df.drop_duplicates()
+print(df.shape)
+
+
+# Exercise 6
+print(df.describe())
+
+# Suspicious stats:
+# 1. quantity_sold has a max of 9,999 even though the median is 3, which pulls the mean up to 11.56.
+# Business explanation: 9,999 is a placeholder someone typed in by mistake.
+# 2. revenue has a negative min (-$3,268.00) and unit_price has a negative min (-$1,774.99).
+# Business explanation: These are customer returns/refunds.
+
+# Drop rows where quantity_sold is 9999 because they are placeholder errors that skew the averages
+df = df[df['quantity_sold'] != 9999]
+print(df.shape)
